@@ -21,12 +21,19 @@ class StoreLoanRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
+     return [
     'book_id' => 'required|exists:books,id',
     'borrower_name' => 'required|string|max:255',
-    'borrow_date' => 'required|date',
-    'return_date' => 'nullable|date|after_or_equal:borrow_date',
+    'borrow_date' => 'required|date|after_or_equal:today',
+    'return_date' => 'nullable|date|after:borrow_date',
 ];
-
     }
+    // في نفس الكلاس أو Controller:
+          public function messages()
+        {
+    return [
+        'borrow_date.after_or_equal' => 'La date d\'emprunt doit être aujourd\'hui ou dans le futur.',
+        'return_date.after' => 'La date de retour doit être au moins un jour après la date d\'emprunt.',
+          ];
+             }
 }
